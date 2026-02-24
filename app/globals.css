@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050608;
+  --surface: #0d1014;
+  --text: #f7f8fa;
+  --muted: #9da3af;
+  --accent: #3b82f6;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text);
+  background: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.16), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(191, 161, 115, 0.12), transparent 30%),
+    linear-gradient(150deg, #050608 0%, #0c1015 60%, #07090d 100%);
+  min-height: 100vh;
+  font-family: "SF Pro Display", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+html:not(.dark) body {
+  color: #0f172a;
+  background: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.18), transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(191, 161, 115, 0.14), transparent 35%),
+    linear-gradient(145deg, #f5f7fb 0%, #e9eef8 56%, #f7f9fc 100%);
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-6 py-24 md:px-10;
+}
+
+.glass {
+  @apply border border-white/15 bg-white/5 backdrop-blur-xl;
+}
+
+html:not(.dark) .glass {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.grid-fade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+  pointer-events: none;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #ffffff 0%, #9ec8ff 40%, #bfa173 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+html:not(.dark) .text-gradient {
+  background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 45%, #8a6a3b 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
